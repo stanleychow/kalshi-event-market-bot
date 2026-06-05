@@ -1,0 +1,2 @@
+"""Kalshi bot starter package."""
+

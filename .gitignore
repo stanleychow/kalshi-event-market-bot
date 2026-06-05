@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Local config and secrets
+config.toml
+*.pem
+.env
+
+# Generated trading logs
+paper_trades.csv
+paper_trades_scored.csv
+live_orders.csv
+momentum_paper.csv
+*.log
+
+# Personal exports / scratch data
+Kalshi-*.csv
+*.xlsx
+.DS_Store
+

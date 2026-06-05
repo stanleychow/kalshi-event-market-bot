@@ -1,0 +1,50 @@
+[kalshi]
+base_url = "https://external-api.kalshi.com/trade-api/v2"
+api_key_id_env = "KALSHI_API_KEY_ID"
+private_key_path_env = "KALSHI_PRIVATE_KEY_PATH"
+
+[execution]
+mode = "paper" # paper or live
+poll_seconds = 300
+dry_run_order_count = 1
+paper_log_path = "paper_trades.csv"
+scored_paper_log_path = "paper_trades_scored.csv"
+live_order_log_path = "live_orders.csv"
+momentum_log_path = "momentum_paper.csv"
+
+[universe]
+# Exact tickers avoid broad /markets scanning. Fill this from the Kalshi UI when you want to watch specific markets.
+watchlist_tickers = []
+# If watchlist_tickers is empty, discover a few live markets using filtered series requests.
+auto_discover_series = ["KXHYPE15M", "KXXRP15M", "KXBTC15M", "KXETH15M"]
+allow_broad_scan = false
+# Start with symbols that had positive sample results. Add more only after backtesting.
+market_prefixes = ["KXHYPE15M", "KXXRP15M"]
+max_markets = 4
+
+[strategy]
+# Require model-implied probability to exceed ask, estimated fee, and buffer by this many cents.
+min_edge_cents = 4
+edge_buffer_cents = 2
+min_yes_ask_cents = 35
+max_yes_ask_cents = 92
+min_top_ask_contracts = 5
+min_minutes_to_close = 2
+max_minutes_to_close = 60
+
+[risk]
+max_order_contracts = 5
+max_position_contracts_per_market = 15
+max_daily_loss_dollars = 15
+block_market_prefixes = ["KXBNB15M", "KXSOL15M"]
+block_yes_within_minutes_of_close = 3
+allow_live_trading = false
+min_net_edge_cents = 4
+
+[momentum]
+samples = 6
+interval_seconds = 10
+min_move_cents = 4
+min_yes_ask_cents = 5
+max_yes_ask_cents = 90
+min_top_ask_contracts = 5
